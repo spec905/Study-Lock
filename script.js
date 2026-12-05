@@ -132,6 +132,7 @@ let currentExamId = localStorage.getItem('currentExamId') || null;
 let examName = '';
 let examDate = '';
 let schedule = [];
+let addexamId = null;
 
 function saveExams() {
   localStorage.setItem('exams', JSON.stringify(exams));
@@ -283,20 +284,9 @@ function renderToday() {
     renderCountdown();}
 
 function persistCurrentExam() {
-  if (!currentExamId || !examDate) return;
-  const idx = exams.findIndex(e => e.id === currentExamId);
-  if (idx < 0) return;
-  exams[idx] = {
-    ...exams[idx],
-    name: examName || exams[idx].name,
-    date: examDate,
-    daysPerWeek: Number(daysPerWeekSelect && daysPerWeekSelect.value) || 5,
-    topics: topics.slice(),
-    schedule: schedule.map(d => ({
-      date: dateKey(d.date),
-      tasks: d.tasks
-    }))
-  };
+  const ex = exams.find(e => e.id === currentExamId);
+  if (!ex) return;
+  ex.schedule = schedule.map(d => ({ date: dateKey(d.date), tasks: d.tasks }));
   saveExams();
 }
 
@@ -312,52 +302,45 @@ document.addEventListener('change', (e) => {
 });
 
 function saveCurrentExam() {
-  examName = examNameInput ? examNameInput.value.trim() : '';
-  examDate = examDateInput ? examDateInput.value : '';
-  if (!examDate) {
+  if (!examDateInput.value) {
     alert('Set the exam date first');
     return;
   }
+  examName = examNameInput.value.trim() || 'Untitled exam';
+  examDate = examDateInput.value;
   generateSchedule();
 
+  const old = exams.find(e => e.id === addexamId);
   const data = {
-    id: currentExamId || uid(),
-    name: examName || 'Untitled exam',
+    id: old ? old.id : uid(),
+    name: examName,
     date: examDate,
-    daysPerWeek: Number(daysPerWeekSelect && daysPerWeekSelect.value) || 5,
+    daysPerWeek: Number(daysPerWeekSelect.value) || 5,
     topics: topics.slice(),
-    schedule: schedule.map(d => ({
-      date: dateKey(d.date),
-      tasks: d.tasks
-    })),
-    goalGrade: goalgradeinput ? Number(goalgradeinput.value) || 0 : 0,
-    maxGrade: maxGradeInput ? Number(maxGradeInput.value) || 100 : 100,
-    resultGrade:(currentExamId && exams.find(e => e.id ===currentExamId))
-    ? exams.find(e =>e.id === currentExamId).resultGrade
-    : null,
+    schedule: schedule.map(d => ({ date: dateKey(d.date), tasks: d.tasks })),
+    goalGrade: Number(goalgradeinput.value) || 0,
+    maxGrade: Number(maxGradeInput.value) || 100,
+    resultGrade: old ? old.resultGrade : null
   };
 
-  const idx = exams.findIndex(e => e.id === data.id);
-  if (idx >= 0) exams[idx] = data;
+  if (old) exams[exams.indexOf(old)] = data;
   else exams.push(data);
 
   currentExamId = data.id;
-  examName = data.name;
+  addexamId = null;
+  examNameInput.value = '';
+  examDateInput.value = '';
+  goalgradeinput.value = '';
+  topics = [];
+
   saveExams();
+  renderTopics();
   renderExamsList();
   renderFocusExamSelect();
   renderSchedule();
   renderToday();
   renderResults();
-  if (examNameInput) examNameInput.value = '';
-  if (examDateInput) examDateInput.value = '';
-  if (goalgradeinput) goalgradeinput.value = '';
-  topics = [];
-  schedule = [];
-  renderTopics();
-  
 }
-
 function loadExam(id) {
   const ex = exams.find(e => e.id === id);
   if (!ex) return;
@@ -434,7 +417,7 @@ if (examsListEl) {
   examsListEl.addEventListener('click', (e) => {
     const openId = e.target.getAttribute('data-open');
     const delId = e.target.getAttribute('data-del');
-    if (openId) loadExam(openId);
+    if (openId) loadExam(openId ,true);
     if (delId && confirm('Delete this exam?')) deleteExam(delId);
   });
 }
@@ -455,6 +438,7 @@ if (generatebtn) generatebtn.addEventListener('click', saveCurrentExam);
 if (resetbtn) {
   resetbtn.addEventListener('click', () => {
     currentExamId = null;
+    addexamId = null;
     examName = '';
     examDate = '';
     topics = [];
@@ -745,16 +729,20 @@ function tick() {
     }
   }
   if (selectedDuration > 0) {
-    countdownRemaining -= delta;
-    if (countdownRemaining <= 0) {
-      countdownRemaining = 0;
+    countdownRemaining =Math.max(0, countdownRemaining - delta);
+    if (countdownRemaining === 0) {
       updateTimerDisplay();
       finishLock(true);
       return;
     }
   }
   updateTimerDisplay();
-}
+  if (breaksEnabled && !onbreak){
+    focusSinceBreak += delta;
+    if(focusSinceBreak >= 30*60){
+      askForBreak();}
+
+}}
 
 function beginTicking() {
   clearInterval(timerInterval);
@@ -1137,7 +1125,7 @@ function renderResults(){
     const selected= ex.id ===selectResultExamId ? 'active-exam':'';
     return `
     
-    <div class="exam-row${selected}" data-pick-result="${ex.id}" style="cursor:pointer">
+    <div class="exam-row ${selected}" data-pick-result="${ex.id}" style="cursor:pointer">
     <div>
     <strong>${ex.name}</strong>
     <div class="exam-meta">${ex.date}</div>

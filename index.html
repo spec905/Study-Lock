@@ -115,17 +115,18 @@
         <!--hide lock in mode by defau-->
         <div id="locked-overlay" class="locked-overlay hidden">
             <div id="break-overlay" class="break-overlay hidden">
-                <div class="break-box"><h3>Break time</h3>
-                <div id="break-timer">05:00</div>
-                <button type="button" id="skip-break-btn" class="btn">Skip the break</button>
-            </div>
-            <div id="break-question"class="break-overlay hidden">
-                <h3>It is time for a break</h3>
-                <p>Do you want to take a 5 min break now?</p>
-                <button type="button" id="yesbreak" class="btn">Yes,take a break</button>
-                <button type="button" id="nobreak" class="btn">No,keep studying</button>
-            </div>
-            </div>
+    <div class="break-box">
+        <h3>Break time</h3>
+        <div id="break-timer">05:00</div>
+        <button type="button" id="skip-break-btn" class="btn">Skip the break</button>
+    </div>
+</div>
+<div id="break-question" class="break-overlay hidden">
+    <h3>It is time for a break</h3>
+    <p>Do you want to take a 5 min break now?</p>
+    <button type="button" id="yesbreak" class="btn">Yes, take a break</button>
+    <button type="button" id="nobreak" class="btn">No, keep studying</button>
+</div>
             <div class="content">
                 <h2 id="lock-examName">Focus mode</h2>
                 <div id="timer">00:00:00</div>
@@ -163,6 +164,7 @@
                     <button type="button" class="btn"  id="close-notes-view">Close</button>
                 </div>
             </div>
+            
         </div>
         <div id="results" class="results">
         <div class="card">
@@ -188,8 +190,6 @@
     </div>
 </div>
 </div>
-
-    </div>
     <div class="streak">
         streak:<strong id="streak-count">0</strong>day<span id="streak">s</span>
         <div id="streak-msg"></div>
