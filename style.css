@@ -9,7 +9,7 @@
 body:not(.dark){
   background-color:#8fd0ff;
   background-image:
-  radial-gradient(circle at 88% 9%, #fffbe0 0 38px, #ffe98a 60px, rgba2(55,244,130,0.45)130px,transparent 300px),linear-gradient(180deg,#5db8ff 0%, #9dbcff 45%,#d9f1ff 80%,#fff6e0 100%);
+  radial-gradient(circle at 88% 9%, #fffbe0 0 38px, #ffe98a 60px, rgba(255,244,130,0.45)130px,transparent 300px),linear-gradient(180deg,#5db8ff 0%, #9ddcff 45%,#d9f1ff 80%,#fff6e0 100%);
   background-size:100% 100%;
   background-attachment: fixed;
   color: #1e3a56;
@@ -28,7 +28,7 @@ body:not(.dark)::before{
   radial-gradient(ellipse 60px 38px at 150px 90px,#fff 60%,transparent 72%),
   radial-gradient(ellipse 80px 26px at 620px 90px,#fff 60%,transparent 72%),
   radial-gradient(ellipse 50px 32px at 590px 90px,#fff 60%,transparent 72%),
-  radial-gradient(ellipse 58px 34px at 650px,#fff 60%,transparent 72%);
+  radial-gradient(ellipse 58px 34px at 650px 90px ,#fff 60%,transparent 72%);
   background-size:900px 220px;
   opacity:0.95;
   animation: clouds-slow 140s linear infinite;
@@ -48,9 +48,9 @@ body:not(.dark)::after{
 @keyframes clouds-slow{to {background-position-x:900px;}}
 @keyframes clouds-fast{to {background-position-x:1100px;}}
 /*header*/
-body:not(.dark).name h1{color:#fff;text-shadow: 0 3px 0 #3a9be0,0 0 30px rgba(255,255,255,0.6);}
+body:not(.dark) .name h1{color:#fff;text-shadow: 0 3px 0 #3a9be0,0 0 30px rgba(255,255,255,0.6);}
 body:not(.dark) .sous-titre{color:#1d5f99;}
-body:not(.dark).plan{color:#1e4a75;}
+body:not(.dark) .plan{color:#1e4a75;}
 /*nav*/
 body:not(.dark) nav{background: rgba(255,255,255,0.75); border:1px solid rgba(255,255,255,0.9);box-shadow:0 6px 20px rgba(40,120,190,0.2);}
 body:not(.dark) nav button{color: #3d6a92;}
@@ -58,6 +58,129 @@ body:not(.dark) nav button.active{
   background: linear-gradient(135deg,#3ea6ff, #2d87e8);
   color: #fff; box-shadow: 0 0 16px rgba(45,135,232,0.45);
 }
+body:not(.dark) .card{background:rgba(255,255,255,0.82);border:1px solid rgba(255,255,255,0.95);box-shadow: 0 10px 30px rgba(40,120,190,0.2);}
+body:not(.dark) .card h3{color: #123f6b;}
+body:not(.dark) label{color: #2f78b8;}
+body:not(.dark) .set,body:not(.dark) .card p{color: #4a7194;}
+
+body:not(.dark) input[type="text"],
+body:not(.dark) input[type="date"],
+body:not(.dark) input[type="number"],
+body:not(.dark) select{background: #f3faff; border:1px solid #b6dcf5;color: #123f6b;}
+body:not(.dark) input:focus,
+body:not(.dark) select:focus{border-color: #3ea6ff; box-shadow: 0 0 0 3px rgba(62,166,255,0.25);}
+body:not(.dark) select option{background: #fff; color: #123f6b;}
+/*btns*/
+body:not(.dark) .btn{background: linear-gradient(135deg,#ffb938, #ff9a2e); color:#5a3100;box-shadow: 0 4px 14px rgba(255,154,46,0.45);}
+body:not(.dark) .btn:hover{box-shadow:0 6px 20px rgba(255,154,46,0.6)}
+body:not(.dark) .reset{color: #4a7194;}
+body:not(.dark) .reset:hover{color: #e0791a;}
+body:not(.dark) .btn.btn-outline{border-color:#9fd0f2;color:#2d87e8;}
+body:not(.dark) .btn.btn-outline:hover{background: rgba(62,166,255,0.12);}
+/*topics/schedule/tasks*/
+body:not(.dark) .tag { background: #e4f4ff; border: 1px solid #a5d5f5; color: #1d5f99; }
+body:not(.dark) .tag .remove-topic { color: #4a90c8; }
+body:not(.dark) .day-card,body:not(.dark) .exam-row,
+body:not(.dark) .history-item { background: #f3faff; border: 1px solid #c3e2f7; }
+body:not(.dark) .exam-row:hover { border-color: #3ea6ff; }
+body:not(.dark) .exam-row.active-exam { background: #fff5d6; border-color: #ffb938; box-shadow: 0 0 14px rgba(255, 185, 56, 0.35); }
+body:not(.dark) .day-card strong,body:not(.dark) .history-dur,
+body:not(.dark) .progress-today { color: #2d87e8; }
+body:not(.dark) .day-card ul,
+body:not(.dark) .task { color: #1e3a56; }
+body:not(.dark) .task .done { color: #8aa7bf; }
+body:not(.dark) .exam-meta { color: #5f86a8; }
+body:not(.dark) .exam-actions button { background: #ffffff; border-color: #a5d5f5; color: #1d5f99; }
+body:not(.dark) .exam-actions button:hover { background: #3ea6ff; color: #fff; }
+body:not(.dark) .exam-actions button[data-del]:hover { background: #ffe6e6; border-color: #f08a8a; color: #c93636; }
+body:not(.dark) #exam-countdown { color: #e0791a; }
+body:not(.dark) #plan p,body:not(.dark) #exams-list p,body:not(.dark) #history-list p,
+body:not(.dark) #history-totals p { color: #4a7194; }
+body:not(.dark) #result-message { color: #1d5f99; }
+/* duration buttons */
+body:not(.dark) .duration-options button { background: #f3faff; border: 1px solid #b6dcf5; color: #2f6fa6; }
+body:not(.dark) .duration-options button:hover { border-color: #3ea6ff; color: #0f4a80; }
+body:not(.dark) .duration-options button.selected { background: linear-gradient(135deg, #3ea6ff, #2d87e8); color: #fff; border-color: transparent; }
+body:not(.dark) label.break { color: #2f6fa6; }
+/* locked screen */
+body:not(.dark) .locked-overlay {
+  background-color: #8fd0ff;
+  background-image:
+    radial-gradient(circle at 85% 12%, #fffbe0 0 30px, #ffe98a 55px, transparent 220px),
+    radial-gradient(ellipse 120px 36px at 18% 22%, #fff 60%, transparent 72%),
+    radial-gradient(ellipse 90px 30px at 30% 70%, rgba(255,255,255,0.9) 60%, transparent 72%),
+    radial-gradient(ellipse 110px 34px at 78% 80%, rgba(255,255,255,0.9) 60%, transparent 72%),
+    linear-gradient(180deg, #5db8ff, #bfe6ff 70%, #fff6e0);
+  color: #123f6b;
+}
+body:not(.dark) #lock-examName { color: #0f4a80; }
+body:not(.dark) #timer { color: #ffffff; text-shadow: 0 3px 0 #3a9be0, 0 0 30px rgba(255, 255, 255, 0.7); }
+body:not(.dark) #quote { color: #1e4a75; }
+body:not(.dark) #starti { background: linear-gradient(135deg, #ffb938, #ff9a2e); color: #5a3100; box-shadow: 0 0 24px rgba(255, 185, 56, 0.6); }
+body:not(.dark) #stop-btn { background: rgba(255, 255, 255, 0.7); border-color: #f08a8a; color: #c93636; }
+body:not(.dark) #stop-btn:hover { background: #ffe6e6; }
+body:not(.dark) #notesbtn { background: #fff5d6; border-color: #ffb938; color: #5a3100; }
+body:not(.dark) #notesbtn:hover { background: #ffe9a8; }
+body:not(.dark) #focus-notes { border-color: #ffb938; box-shadow: 0 12px 40px rgba(40, 120, 190, 0.35); }
+body:not(.dark) #notes-drag { background: #ffd66b; color: #5a3100; }
+body:not(.dark) #notes-body { background: #fffbe8; color: #3a2a00; }
+/* break screens */
+body:not(.dark) .break-overlay { background: rgba(214, 240, 255, 0.97); color: #123f6b; }
+body:not(.dark) #break-question { background: #e4f6e8; }
+body:not(.dark) #break-timer { color: #2d87e8; }
+/* challenge */
+body:not(.dark) .modal { background: rgba(60, 130, 190, 0.55); }
+body:not(.dark) .cha-content { background: #ffffff; border: 1px solid #b6dcf5; color: #123f6b; box-shadow: 0 0 40px rgba(62, 166, 255, 0.35); }
+body:not(.dark) .cha-content h3 { color: #123f6b; }
+body:not(.dark) #cha-ques { color: #2d87e8; }
+body:not(.dark) #cha-input { background: #f3faff; border-color: #b6dcf5; color: #123f6b; }
+body:not(.dark) #cha-err { color: #c93636; }
+body:not(.dark) #cha-submit { background: linear-gradient(135deg, #ffb938, #ff9a2e); color: #5a3100; }
+body:not(.dark) #cha-cancel { border-color: #b6dcf5; color: #4a7194; }
+body:not(.dark) #note-view { background: rgba(60, 130, 190, 0.7); }
+/*note*/
+body:not(.dark) #notes-T { color: #123f6b; }
+body:not(.dark) #history-notes .history-item { background: #f3faff; border: 2px solid #b6dcf5; }
+body:not(.dark) #history-notes .exam-meta { color: #4a90c8; }
+/* streak + goal */
+body:not(.dark) .streak { background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(255, 255, 255, 0.95); color: #1e3a56; box-shadow: 0 10px 30px rgba(40, 120, 190, 0.2); }
+body:not(.dark) .streak strong { color: #e0791a; text-shadow: none; }
+body:not(.dark) #streak-msg { color: #4a7194; }
+body:not(.dark) .goal-bar { background: #dcefff; border-color: #b6dcf5; }
+body:not(.dark) #goal-fill { background: linear-gradient(90deg, #ffb938, #ff9a2e); box-shadow: 0 0 10px rgba(255, 185, 56, 0.6); }
+body:not(.dark) #goal-text { color: #2d87e8; }
+
+/* welcome sun */
+body:not(.dark) .welcome {
+  background-color: #8fd0ff;
+  background-image:
+    radial-gradient(ellipse 130px 38px at 15% 25%, #fff 60%, transparent 72%),
+    radial-gradient(ellipse 100px 32px at 85% 40%, #fff 60%, transparent 72%),
+    radial-gradient(ellipse 120px 36px at 25% 80%, rgba(255,255,255,0.9) 60%, transparent 72%),
+    linear-gradient(180deg, #4cb0ff, #bfe6ff 75%, #fff6e0);
+  background-size: 100% 100%;
+  color: #123f6b;
+}
+body:not(.dark) .moon {
+  background: radial-gradient(circle at 40% 35%, #fffde8, #ffe27a 60%, #ffc83a);
+  box-shadow: 0 0 40px rgba(255, 224, 120, 0.9), 0 0 120px rgba(255, 210, 90, 0.8);
+  opacity: 1;
+}
+body:not(.dark) .moon::after { display: none; }
+body:not(.dark) .welcome h1 { color: #0f4a80; text-shadow: 0 0 24px rgba(255, 255, 255, 0.9); }
+/* toggle button */
+#theme-switch {
+  position: fixed; top: 14px; right: 14px; z-index: 30000;
+  width: 46px; height: 46px; border-radius: 50%;
+  font-size: 22px; cursor: pointer; transition: 0.2s;
+}
+#theme-switch:hover { transform: scale(1.08); }
+body.dark #theme-switch { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(129, 140, 248, 0.5); }
+body:not(.dark) #theme-switch { background: rgba(255, 255, 255, 0.9); border: 1px solid #b6dcf5; box-shadow: 0 4px 14px rgba(40, 120, 190, 0.3); }
+@media (prefers-reduced-motion: reduce) {
+  body:not(.dark)::before, body:not(.dark)::after { animation: none; }
+}
+/*dark theme*/
 body {
   margin: 0;
   min-height: 100vh;
