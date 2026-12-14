@@ -17,9 +17,9 @@ with study-lock you can save exams as much as you want with the name,date and to
 .set a daily goal (hours and minutes)
 you can track your progress daily with the daily goal bar
 .view your study history like total study time for each exam 
-.you can switch between 2 theme dark and light 
+.you can switch between 2 theme dark and light at any time
 # how to try it
-you can try it just by using this demo [https://spec905.github.io/Study-Lock/](https://spec905.github.io/Study-Lock/)
+you can try it just by using this demo https://spec905.github.io/Study-Lock/
 (check how it works for more Informations)
 # how it works
 click "get started"to open the main page
