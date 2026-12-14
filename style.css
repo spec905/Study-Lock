@@ -5,7 +5,59 @@
 .hidden {
   display: none !important;
 }
-
+/*light theme*/
+body:not(.dark){
+  background-color:#8fd0ff;
+  background-image:
+  radial-gradient(circle at 88% 9%, #fffbe0 0 38px, #ffe98a 60px, rgba2(55,244,130,0.45)130px,transparent 300px),linear-gradient(180deg,#5db8ff 0%, #9dbcff 45%,#d9f1ff 80%,#fff6e0 100%);
+  background-size:100% 100%;
+  background-attachment: fixed;
+  color: #1e3a56;
+}
+/*cloudss*/
+body:not(.dark)::before{
+  content:'';
+  position:fixed;
+  left:0;width:100%;z-index:-1;pointer-events:none;background-repeat:repeat-x;
+}
+body:not(.dark)::before{
+  top: 6%;height: 220px;
+  background-image: 
+  radial-gradient(ellipse 70px 26px at 120px 110px,#fff 60%,transparent 72%),
+  radial-gradient(ellipse 55px 34px at 90px 90px,#fff 60%,transparent 72%),
+  radial-gradient(ellipse 60px 38px at 150px 90px,#fff 60%,transparent 72%),
+  radial-gradient(ellipse 80px 26px at 620px 90px,#fff 60%,transparent 72%),
+  radial-gradient(ellipse 50px 32px at 590px 90px,#fff 60%,transparent 72%),
+  radial-gradient(ellipse 58px 34px at 650px,#fff 60%,transparent 72%);
+  background-size:900px 220px;
+  opacity:0.95;
+  animation: clouds-slow 140s linear infinite;
+}
+body:not(.dark)::after{
+  top:42%;height: 240px;
+  background-image:
+  radial-gradient(ellipse 90px 30px at 300px 120px, #ffffff 60%, transparent 72%),
+    radial-gradient(ellipse 60px 40px at 260px 96px, #ffffff 60%, transparent 72%),
+    radial-gradient(ellipse 70px 42px at 340px 92px, #ffffff 60%, transparent 72%),
+    radial-gradient(ellipse 70px 24px at 800px 150px, #ffffff 60%, transparent 72%),
+    radial-gradient(ellipse 45px 30px at 770px 132px, #ffffff 60%, transparent 72%);
+  background-size: 1100px 240px;
+  opacity: 0.75;
+  animation: clouds-fast 90s linear infinite;
+}
+@keyframes clouds-slow{to {background-position-x:900px;}}
+@keyframes clouds-fast{to {background-position-x:1100px;}}
+/*header*/
+body:not(.dark).name h1{color:#fff;text-shadow: 0 3px 0 #3a9be0,0 0 30px rgba(255,255,255,0.6);}
+body:not(.dark) .sous-titre{color:#1d5f99;}
+body:not(.dark).plan{color:#1e4a75;}
+/*nav*/
+body:not(.dark) nav{background: rgba(255,255,255,0.75); border:1px solid rgba(255,255,255,0.9);box-shadow:0 6px 20px rgba(40,120,190,0.2);}
+body:not(.dark) nav button{color: #3d6a92;}
+body:not(.dark) nav button.active{
+  background: linear-gradient(135deg,#3ea6ff, #2d87e8);
+  color: #fff; box-shadow: 0 0 16px rgba(45,135,232,0.45);
+}
 body {
   margin: 0;
   min-height: 100vh;

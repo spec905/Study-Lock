@@ -1186,3 +1186,16 @@ const actualScore = actualScoreInput ? Number(actualScoreInput.value) : NaN;
   }
 });
 }
+//mode changeeee
+const switbtn=document.getElementById('theme-switch');
+function applyTheme(mode){
+  document.body.classList.toggle('dark', mode ==='dark');
+  if(switbtn) switbtn.textContent = mode==='dark'? '☀️' :'🌙';
+  localStorage.setItem('theme',mode);
+}
+applyTheme(localStorage.getItem('theme') || 'light');
+if(switbtn){
+  switbtn.addEventListener('click',() =>{
+    applyTheme(document.body.classList.contains('dark') ? 'light' :'dark');
+  })
+}
